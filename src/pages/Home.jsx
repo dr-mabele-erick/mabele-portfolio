@@ -6,7 +6,7 @@ export default function Home() {
   const [repoCount, setRepoCount] = useState("...");
 
   useEffect(() => {
-    fetch("https://api.github.com/users/workspacemabele22-tech/repos?per_page=100")
+    fetch("https://api.github.com/users/dr-mabele-erick/repos?per_page=100")
       .then((response) => {
         if (!response.ok) throw new Error("Could not load projects.");
         return response.json();

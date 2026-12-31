@@ -10,7 +10,7 @@ export default function Contact() {
         <div className="contact-details">
           <div><span>✉</span><p><b>Email</b><small>Email available on request</small></p></div>
           <div><span>☎</span><p><b>Phone</b><small><a href="tel:+254798257057">+254 798 257 057</a></small></p></div>
-          <div><span>GH</span><p><b>GitHub</b><small><a href="https://github.com/workspacemabele22-tech" target="_blank" rel="noreferrer">View GitHub profile</a></small></p></div>
+          <div><span>GH</span><p><b>GitHub</b><small><a href="https://github.com/dr-mabele-erick" target="_blank" rel="noreferrer">View GitHub profile</a></small></p></div>
         </div>
         <form onSubmit={(event) => event.preventDefault()}>
           <label>Name<input name="name" placeholder="Full name" required /></label>

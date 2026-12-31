@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useState } from "react";
+import { GITHUB_USERNAME } from "../data/portfolio";
 
 export default function Projects() {
   const [repos, setRepos] = useState([]);
@@ -7,12 +8,13 @@ export default function Projects() {
   const [filter, setFilter] = useState("All");
 
   useEffect(() => {
-    fetch("https://api.github.com/users/dr-mabele-erick/repos?sort=pushed&per_page=100")
+    fetch(`https://api.github.com/users/${GITHUB_USERNAME}/repos?sort=pushed&per_page=100`)
       .then((response) => {
         if (!response.ok) throw new Error("Could not load repositories.");
         return response.json();
       })
       .then((data) => {
+        if (!Array.isArray(data)) throw new Error("Invalid repository response.");
         setRepos(data.filter((repo) => !repo.fork));
         setLoading(false);
       })
@@ -67,6 +69,9 @@ export default function Projects() {
               </article>
             ))}
           </div>
+          {visibleRepos.length === 0 && (
+            <p className="status-message">No public projects found for this filter.</p>
+          )}
         </>
       )}
     </section>

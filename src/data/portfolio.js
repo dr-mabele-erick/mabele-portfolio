@@ -1,3 +1,5 @@
+export const GITHUB_USERNAME = "dr-mabele-erick";
+
 export const projects = [
   {
     title: "Rocky Publishers",

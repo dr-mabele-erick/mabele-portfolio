@@ -1,17 +1,20 @@
 import { Link } from "react-router-dom";
 import { useEffect, useState } from "react";
-import { projects } from "../data/portfolio";
+import { GITHUB_USERNAME, projects } from "../data/portfolio";
 
 export default function Home() {
   const [repoCount, setRepoCount] = useState("...");
 
   useEffect(() => {
-    fetch("https://api.github.com/users/dr-mabele-erick/repos?per_page=100")
+    fetch(`https://api.github.com/users/${GITHUB_USERNAME}/repos?per_page=100`)
       .then((response) => {
         if (!response.ok) throw new Error("Could not load projects.");
         return response.json();
       })
-      .then((repos) => setRepoCount(String(repos.filter((repo) => !repo.fork).length)))
+      .then((repos) => {
+        if (!Array.isArray(repos)) throw new Error("Invalid repository response.");
+        setRepoCount(String(repos.filter((repo) => !repo.fork).length));
+      })
       .catch(() => setRepoCount("Available on request"));
   }, []);
 

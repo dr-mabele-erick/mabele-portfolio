@@ -32,9 +32,8 @@ export default function Home() {
           </div>
         </div>
         <div className="portrait">
-          <div className="portrait-frame" />
           <img
-            src="/erick-mabele.jpeg"
+            src="/erick-mabele-cutout.png"
             alt="Erick Mabele"
             onError={(event) => {
               event.currentTarget.style.display = "none";
